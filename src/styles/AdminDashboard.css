@@ -1,0 +1,73 @@
+.admin-dashboard {
+  min-height: calc(100vh - 70px);
+  background-color: #f8f9fa;
+}
+
+.custom-admin-table {
+  background-color: transparent !important;
+}
+
+.custom-admin-table th {
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  background-color: #f1f3f5 !important;
+  color: #6c757d;
+  font-weight: 600;
+  border-top: none !important;
+}
+
+.custom-admin-table td {
+  vertical-align: middle;
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
+}
+
+.custom-admin-table tbody tr {
+  transition: all 0.2s ease;
+}
+
+.custom-admin-table tbody tr:hover {
+  background-color: rgba(0,0,0,0.02);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.avatar {
+  width: 45px;
+  height: 45px;
+  background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: white;
+  box-shadow: 0 4px 6px rgba(13, 110, 253, 0.2);
+}
+
+.badge.bg-danger-subtle {
+  background-color: #f8d7da !important;
+  color: #842029 !important;
+}
+
+.badge.bg-secondary-subtle {
+  background-color: #e2e3e5 !important;
+  color: #41464b !important;
+}
+
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 1rem 3rem rgba(0,0,0,.175) !important;
+}
+
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50vh;
+  font-size: 1.5rem;
+  color: #6c757d;
+}

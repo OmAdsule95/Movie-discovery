@@ -66,6 +66,13 @@ const Navbar = () => {
                         <i className="fas fa-user"></i> Profile
                       </Link>
                     </li>
+                    {user.isAdmin && (
+                      <li>
+                        <Link className="dropdown-item" to="/admin">
+                          <i className="fas fa-shield-alt"></i> Admin Dashboard
+                        </Link>
+                      </li>
+                    )}
                     <li>
                       <Link className="dropdown-item" to="/profile?tab=favorites">
                         <i className="fas fa-heart"></i> Favorites

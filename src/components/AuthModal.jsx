@@ -60,16 +60,20 @@ const AuthModal = ({ isLoginMode, onClose, onSuccess, onSwitchMode }) => {
 
     // Simulate API call with setTimeout
     setTimeout(() => {
+      const allUsers = JSON.parse(localStorage.getItem("allUsers")) || [];
+      const userTimestamp = new Date().toISOString();
+
       if (isLoginMode) {
         // Check if user exists in localStorage
-        const allUsers = JSON.parse(localStorage.getItem("allUsers")) || [];
-        const existingUser = allUsers.find((u) => u.username === formData.username);
+        const existingUserIndex = allUsers.findIndex((u) => u.username === formData.username);
 
-        if (!existingUser) {
+        if (existingUserIndex === -1) {
           setError("User not found");
           setLoading(false);
           return;
         }
+
+        const existingUser = allUsers[existingUserIndex];
 
         if (existingUser.password !== formData.password) {
           setError("Invalid password");
@@ -77,14 +81,21 @@ const AuthModal = ({ isLoginMode, onClose, onSuccess, onSwitchMode }) => {
           return;
         }
 
+        // Update lastLogin for the existing user
+        allUsers[existingUserIndex] = {
+          ...existingUser,
+          lastLogin: userTimestamp,
+        };
+        localStorage.setItem("allUsers", JSON.stringify(allUsers));
+
         onSuccess({
           username: existingUser.username,
           email: existingUser.email,
           id: existingUser.id,
+          isAdmin: existingUser.isAdmin || false,
         });
       } else {
         // Sign up
-        const allUsers = JSON.parse(localStorage.getItem("allUsers")) || [];
         const userExists = allUsers.some((u) => u.username === formData.username);
 
         if (userExists) {
@@ -93,12 +104,25 @@ const AuthModal = ({ isLoginMode, onClose, onSuccess, onSwitchMode }) => {
           return;
         }
 
+        const emailExists = allUsers.some((u) => u.email === formData.email);
+
+        if (emailExists) {
+          setError("Email already exists");
+          setLoading(false);
+          return;
+        }
+
+        // Grant the admin privileges only to a specific email
+        const isUserAdmin = formData.email.toLowerCase() === "omadsule151104@gmail.com";
+
         const newUser = {
           id: Date.now(),
           username: formData.username,
           email: formData.email,
           password: formData.password,
-          createdAt: new Date().toISOString(),
+          createdAt: userTimestamp,
+          lastLogin: userTimestamp,
+          isAdmin: isUserAdmin,
         };
 
         allUsers.push(newUser);
@@ -108,6 +132,7 @@ const AuthModal = ({ isLoginMode, onClose, onSuccess, onSwitchMode }) => {
           username: newUser.username,
           email: newUser.email,
           id: newUser.id,
+          isAdmin: newUser.isAdmin,
         });
       }
 
