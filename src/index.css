@@ -849,15 +849,26 @@ button:disabled,
   padding: 10px;
   border-radius: var(--card-border-radius);
   transition: transform 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
 }
 
 .cast-card:hover {
   transform: translateY(-5px);
+  border-color: var(--text-secondary);
 }
 
 .cast-card h6 {
   color: var(--text-primary);
   margin-top: 0.5rem;
+}
+
+.cast-card p.biography-text {
+  text-align: left;
+  flex-grow: 1;
 }
 
 .cast-card p {
@@ -1055,4 +1066,49 @@ select, input, textarea {
 
 .movie-discovery-title:hover {
   transform: scale(1.1);
+}
+
+/* Watch Providers Section Enhancements */
+.watch-providers-section {
+  background: linear-gradient(145deg, #0a0a0a 0%, #151515 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6) !important;
+  border-radius: 16px !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.watch-providers-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #ff007f, #7f00ff, #00d4ff);
+}
+
+.provider-logo-container {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6);
+  border-radius: 14px !important;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #222;
+  border: 2px solid transparent;
+}
+
+.provider-logo-container:hover {
+  transform: translateY(-6px) scale(1.15);
+  box-shadow: 0 15px 30px rgba(0, 212, 255, 0.3);
+  border: 2px solid #00d4ff;
+  z-index: 10;
+}
+
+.provider-img {
+  border-radius: 12px !important;
+  width: 55px !important;
+  height: 55px !important;
+  object-fit: cover;
+  display: block;
 }

@@ -29,3 +29,17 @@ export const fetchMovieCast = async (id) => {
   );
   return response.data.cast;
 };
+
+export const fetchPersonDetails = async (personId) => {
+  const response = await axios.get(
+    `https://api.themoviedb.org/3/person/${personId}?api_key=${API_KEY}`
+  );
+  return response.data;
+};
+
+export const fetchMovieProviders = async (id) => {
+  const response = await axios.get(
+    `https://api.themoviedb.org/3/movie/${id}/watch/providers?api_key=${API_KEY}`
+  );
+  return response.data.results;
+};
